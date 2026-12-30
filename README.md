@@ -27,6 +27,7 @@ Any implementation submitted to `aarxd` should target the same engineering bar a
 3. **Embedded ARMv7 ready:** Static/minimal Linux dependencies (pure-Rust crypto/TLS/protobuf, zero OpenSSL, zero X11/Wayland/GUI deps, `glibc <= 2.34`, zero `libatomic` / 64-bit atomics).
 4. **Isolated runtime boundary:** Owns only its own runtime socket directory (e.g. `/run/aarxd/{control,hid,gps}.sock`, `0660`, symlink-safe) and connects as a client to an optional `--vpu-sock` H.264 Annex-B video sink.
 5. **Simulator first (`--sim`):** Includes a deterministic desktop simulator mode (macOS + Linux, no phone or car needed) so host UIs and CI can test integration end to end.
+6. **Event-driven state machines & immutable identity (zero heuristic debounce timers):** See [`AGENTS.md`](AGENTS.md). Connection, pairing, and transport-switch logic must react to actual protocol/lifecycle events with explicit enum state machines, monotonic `session_id` guards, and provenance-typed immutable identity, never arbitrary debounce or freshness timers.
 
 ## Suggested Milestone Roadmap
 

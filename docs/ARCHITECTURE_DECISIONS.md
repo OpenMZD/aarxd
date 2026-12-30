@@ -96,3 +96,13 @@ Many target head units have both a capacitive/resistive touchscreen (often locke
 - **Pure Rust, GPL-3.0-or-later:** Use pure-Rust TLS (e.g. `rustls` with verified clean-room AAP cert/session handling) and zero-bloat protobuf encoding (`prost` or hand-coded wire encoders) with zero OpenSSL, GStreamer, FFmpeg, or desktop GUI dependencies.
 - **ARMv7 embedded hygiene:** Cross-compiles cleanly to `armv7-unknown-linux-gnueabihf` (`Cortex-A9 +neon`), `glibc <= 2.34`, zero `libatomic` (no 64-bit atomics), bounded memory allocation, and bounded in-memory flight recorder (`SIGUSR1`).
 - **Headless simulator (`--sim`):** Must run on macOS ARM64 and Linux x86_64 with `--sim-auto-attach` and `--sim-script` so host UIs can test connect, disconnect, audio focus, night mode, rotary input, and multi-device handoff deterministically in CI.
+
+---
+
+## ADR-07: Event-Driven State Machines & Immutable Identity (No Heuristic Timers)
+
+### Decision (Non-Negotiable)
+Lessons learned from live multi-phone bench testing in `cprxd` apply directly to `aarxd` from day one:
+- **Ban wall-clock debounce and correlation heuristics in connection/handshake/identity code:** Do not use arbitrary millisecond debounce windows or "last seen within N seconds" mutable globals to suppress duplicate packets, infer which phone connected, or mask teardown races. Drive transitions from actual protocol and lifecycle events (link/transport ACKs, authenticated peer identity, teardown completion, immediate poll wakeup). Wall-clock `CLOCK_MONOTONIC` timers are reserved strictly for hard upper-bound safety watchdogs.
+- **Immutable per-session identity & 1:1 store bijection:** Represent authenticated sessions with an immutable `AuthenticatedPeer` carrying a monotonic `session_id`, and enforce provenance-typed 1:1 identity bindings in persistent pairing storage so one phone can never overwrite or impersonate another.
+- **Zero silent protocol drops:** Every suppressed or out-of-state protocol message must emit a structured diagnostic log with the causal reason.
