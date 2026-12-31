@@ -33,9 +33,9 @@ Any implementation submitted to `aarxd` should target the same engineering bar a
 
 - **M0 (Design & IPC):** Finalize the open decisions in `docs/ARCHITECTURE_DECISIONS.md`, especially host-arbitrated Bluetooth/SoftAP ownership and the shared control IPC contract with `cprxd`.
 - **M1 (Core Framing + `--sim`):** Workspace skeleton, pure-Rust AAP channel framing + TLS handshake, and working `--sim` mode matching the host control/HID/video contract.
-- **M2 (Wired USB AOAP):** Linux USB Host AOAP (`0x18D1:0x2D00` / `0x2D01`) transport, H.264 video stream over `--vpu-sock`, ALSA audio playback/capture, and touch + rotary input.
-- **M3 (Wireless Bootstrap):** BlueZ RFCOMM wireless projection bootstrap handing off host-owned SoftAP credentials and connecting AAP over TCP.
-- **M4 (Multi-Device Coexistence):** Seamless coexistence and runtime switching between paired Android and iOS devices in a single host Devices menu.
+- **M2 (Wireless Android Auto):** BlueZ RFCOMM wireless projection bootstrap handing off host-owned SoftAP credentials, AAP over TCP/TLS, H.264 video stream over `--vpu-sock`, ALSA audio playback/capture, and touch + rotary input.
+- **M3 (Multi-Device Coexistence):** Seamless coexistence and runtime switching between paired Android and iOS devices in a single host Devices menu.
+- **Phase 2 (Optional Wired USB AOAP — tracked in [#2](https://github.com/OpenMZD/aarxd/issues/2)):** Deferred until wireless Android Auto (v1) is solid.
 
 ## Getting Involved
 
